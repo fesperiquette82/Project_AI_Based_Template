@@ -1,0 +1,26 @@
+---
+description: Regles projet globales (chargees a chaque requete Cursor)
+alwaysApply: true
+---
+
+# Regles projet
+
+Les regles de ce projet sont definies dans `AGENTS.md` a la racine
+et dans les fichiers `.ai/`. Applique-les integralement.
+
+## Ordre de priorite
+
+1. `.ai/core-rules.md` — regles universelles
+2. `.ai/task-flow.md` — workflow
+3. `.ai/test-policy.md` — tests
+4. `.ai/review-checklist.md` — checklist
+5. `.ai/stacks/<stack>.md` — selon `.ai/project-profile.json`
+
+## Rappels critiques
+
+- Aucun code sans test associe (bug fix ou feature)
+- Jamais de mock de la logique testee
+- Jamais de suppression de test sans justification ecrite
+- Validation obligatoire : `./scripts/ai-validate.sh`
+
+En cas de doute, demander a l'utilisateur avant de modifier.

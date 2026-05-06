@@ -1,0 +1,138 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/schemas/project-profile.schema.json",
+  "title": "Project Profile",
+  "description": "Declares the active stacks and layout of a project using the AI-Based Template framework. Consumed by scripts/ai-validate.sh, scripts/verify-tests-added.mjs, the CI workflow, and AI agents.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["projectName", "stacks"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional reference to this JSON Schema (for editor autocompletion)."
+    },
+    "projectName": {
+      "type": "string",
+      "description": "Human-readable name of the project.",
+      "minLength": 1
+    },
+    "stacks": {
+      "type": "array",
+      "description": "Active stacks for this project. Each entry must match a known stack profile in .ai/stacks/.",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "node-ts",
+          "react-native-expo",
+          "nextjs",
+          "python-fastapi",
+          "flutter",
+          "e2e-maestro"
+        ]
+      }
+    },
+    "packageManager": {
+      "type": "string",
+      "description": "JavaScript package manager used by Node-based stacks (ignored by non-Node stacks).",
+      "enum": ["npm", "pnpm", "yarn", "bun"],
+      "default": "npm"
+    },
+    "sourceDirs": {
+      "type": "array",
+      "description": "Directories where production source code lives. Used for auto-detection and test-added heuristics.",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true,
+      "default": ["src"]
+    },
+    "testDirs": {
+      "type": "array",
+      "description": "Directories where tests live. Used by verify-tests-added.mjs.",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true,
+      "default": ["tests", "src"]
+    },
+    "frontendDir": {
+      "type": "string",
+      "description": "Root directory of the frontend code (monorepo layout). Used by React Native / Next.js / Node-TS validators.",
+      "minLength": 1
+    },
+    "backendDir": {
+      "type": "string",
+      "description": "Root directory of the backend code (monorepo layout). Used by Python / Node backend validators.",
+      "minLength": 1
+    },
+    "e2eDir": {
+      "type": "string",
+      "description": "Root directory for end-to-end tests (Maestro, Playwright, etc.).",
+      "minLength": 1
+    },
+    "validation": {
+      "type": "object",
+      "description": "Fine-grained toggles for the validation pipeline.",
+      "additionalProperties": false,
+      "properties": {
+        "skipE2E": {
+          "type": "boolean",
+          "description": "If true, skip E2E validators even if the e2e-maestro stack is active. Equivalent to the SKIP_E2E=1 env variable.",
+          "default": false
+        },
+        "skipLint": {
+          "type": "boolean",
+          "description": "If true, skip lint steps (not recommended).",
+          "default": false
+        },
+        "skipTypecheck": {
+          "type": "boolean",
+          "description": "If true, skip typecheck steps (not recommended).",
+          "default": false
+        },
+        "coverageThreshold": {
+          "type": "number",
+          "description": "Minimum test coverage percentage (0-100). 0 disables the check.",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 0
+        }
+      }
+    },
+    "externalServices": {
+      "type": "array",
+      "description": "External services the project depends on (databases, message brokers, third-party APIs). Informational; may be used by future validators and by AI agents to understand the architecture.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "type"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Service identifier (e.g. 'postgres-main', 'stripe').",
+            "minLength": 1
+          },
+          "type": {
+            "type": "string",
+            "description": "Kind of service.",
+            "enum": [
+              "database",
+              "cache",
+              "queue",
+              "storage",
+              "auth",
+              "payment",
+              "email",
+              "analytics",
+              "api",
+              "other"
+            ]
+          },
+          "required": {
+            "type": "boolean",
+            "description": "Whether the service is required for tests to run locally.",
+            "default": false
+          }
+        }
+      }
+    }
+  }
+}

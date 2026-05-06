@@ -1,0 +1,22 @@
+{
+  "name": "project-ai-based-template",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Template de gouvernance IA multi-stack (socle commun + profils de stack).",
+  "scripts": {
+    "prepare": "husky",
+    "validate": "./scripts/ai-validate.sh",
+    "validate:quick": "./scripts/ai-validate.sh --quick",
+    "verify:tests": "node scripts/verify-tests-added.mjs"
+  },
+  "devDependencies": {
+    "husky": "^9.1.6",
+    "lint-staged": "^15.2.10"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,mjs,cjs,json,md,yml,yaml}": []
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

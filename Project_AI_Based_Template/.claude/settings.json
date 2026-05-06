@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Bash(git commit:*--no-verify*)",
+      "Bash(git push:*--no-verify*)",
+      "Bash(git push:*--force*)",
+      "Bash(git push:*-f *)",
+      "Bash(rm:*-rf *)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./scripts/ai-validate.sh --quick || true"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '[Claude Stop] Pense a executer ./scripts/ai-validate.sh avant tout commit.'"
+          }
+        ]
+      }
+    ]
+  }
+}

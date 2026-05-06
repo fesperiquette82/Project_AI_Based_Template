@@ -1,0 +1,21 @@
+#!/usr/bin/env sh
+# pre-commit : leger et rapide.
+# Lourd = pre-push (voir .husky/pre-push)
+
+. "$(dirname -- "$0")/_/husky.sh" 2>/dev/null || true
+
+set -e
+
+# 1. verification qu'un test a ete ajoute si du code a change
+if command -v node >/dev/null 2>&1; then
+  node scripts/verify-tests-added.mjs
+else
+  echo "[pre-commit] node absent : skip verify-tests-added"
+fi
+
+# 2. lint-staged (format/lint sur les fichiers staged uniquement) — optionnel
+if [ -f package.json ] && command -v npx >/dev/null 2>&1; then
+  if npx --no-install lint-staged --version >/dev/null 2>&1; then
+    npx --no-install lint-staged
+  fi
+fi
